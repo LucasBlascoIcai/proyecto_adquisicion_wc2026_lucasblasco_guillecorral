@@ -4,7 +4,7 @@
 **Grupo 5:** Lucas Blasco y Guille Corral
 
 Análisis del Mundial 2026 a partir de datasets de partidos, eventos y jugadores, complementados con
-datos obtenidos vía API (api-football.com y OpenStreetMap).
+datos obtenidos vía API (football-data.org y OpenStreetMap).
 
 ## Estructura del repositorio
 
@@ -13,7 +13,7 @@ datos obtenidos vía API (api-football.com y OpenStreetMap).
 | `bloque1/` | Recopilación, limpieza e imputación | `main.py`, los 11 CSV originales y los 3 Excel que genera |
 | `bloque2/` | Análisis visual (Plotly) | `mainbloque2.py`, los 3 Excel de partida y la presentación con gráficos y conclusiones |
 | `bloque3/` | Cuadro de mando | `power_bi_bloque3.pbix` y los 3 Excel que usa como fuente |
-| `bloque4/` | Datos vía API (API-Football, football-data.org, OpenStreetMap) + dashboard | `bloque4_WC26.py`, tests y datos (ver `bloque4/README.md`) |
+| `bloque4/` | Datos vía API (football-data.org y OpenStreetMap) + dashboard | `bloque4_WC26.py` y datos (ver `bloque4/README.md`) |
 
 ## Sobre los Excel de partida
 
@@ -48,9 +48,7 @@ cd bloque2 && python mainbloque2.py
 
 # Bloque 4: extracción vía API y dashboard
 cd bloque4
-python bloque4_WC26.py jugadores --api-key TU_CLAVE   # o variable de entorno APIFOOTBALL_KEY
-python bloque4_WC26.py ligas --token TU_TOKEN        # o variable de entorno FOOTBALLDATA_TOKEN
-python bloque4_WC26.py estadios
+set FOOTBALLDATA_TOKEN=TU_TOKEN    # solo hace falta si no existen los Excel de bloque4/datos
 streamlit run bloque4_WC26.py
 ```
 
@@ -61,4 +59,4 @@ streamlit run bloque4_WC26.py
   carpeta de su bloque.
 - **`documentacion`**: README, dependencias y configuración del repositorio.
 - Cada rama se integra en `main` con un *merge* (`--no-ff`) para conservar el historial de cada bloque.
-- La clave de API-Football nunca se sube al repositorio (variable de entorno; `.env` en `.gitignore`).
+- El token de football-data.org nunca se sube al repositorio (variable de entorno; `.env` en `.gitignore`).
